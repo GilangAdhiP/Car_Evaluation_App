@@ -1,4 +1,5 @@
-##Konfigurasi aplikasi##
+
+## Konfigurasi aplikasi ##
 import streamlit as st
 import pandas as pd
 import joblib
@@ -16,7 +17,8 @@ with open("model_info.json") as f:
     info = json.load(f)
 
 comparison = pd.read_json("model_comparison.json")
-##Membuat navigasi sidebar##
+
+## Membuat navigasi sidebar ##
 st.sidebar.title("Car Evaluation System")
 
 menu = st.sidebar.radio(
@@ -24,7 +26,7 @@ menu = st.sidebar.radio(
     ["Dashboard", "Prediksi Mobil", "Evaluasi Model"]
 )
 
-##Membuat halaman Dashboard##
+## Membuat halaman Dashboard ##
 if menu == "Dashboard":
     st.title("Car Evaluation System")
 
@@ -46,8 +48,8 @@ if menu == "Dashboard":
     c2.metric("Precision", f"{info['precision']:.2%}")
     c3.metric("Recall", f"{info['recall']:.2%}")
     c4.metric("F1 Macro", f"{info['f1_macro']:.2%}")
-    
-    ##Membuat halaman Prediksi Mobil##
+
+## Membuat halaman Prediksi Mobil ##
 elif menu == "Prediksi Mobil":
     st.title("Prediksi Kelayakan Mobil")
 
@@ -60,17 +62,31 @@ elif menu == "Prediksi Mobil":
     lug_boot = c1.selectbox("Ukuran Bagasi", ["small", "med", "big"])
     safety = c2.selectbox("Tingkat Keamanan", ["low", "med", "high"])
 
-elif menu == "Prediksi Mobil":
-    # Input data mobil
-
     if st.button("Prediksi Kelayakan"):
-        # Proses prediksi
-        # Hasil prediksi
+        data = pd.DataFrame(
+            [[buying, maint, doors, persons, lug_boot, safety]],
+            columns=info["features"]
+        )
 
-elif menu == "Evaluasi Model":
-    # Isi halaman evaluasi
+        prediction = model.predict(data)[0]
+        probability = model.predict_proba(data)[0].max()
 
-##Membuat halaman Evaluasi Model##
+        labels = {
+            "unacc": "Unacceptable",
+            "acc": "Acceptable",
+            "good": "Good",
+            "vgood": "Very Good"
+        }
+
+        if prediction == "unacc":
+            st.error(f"Hasil Prediksi: {labels[prediction]}")
+        else:
+            st.success(f"Hasil Prediksi: {labels[prediction]}")
+
+        st.metric("Probabilitas Prediksi", f"{probability:.2%}")
+        st.caption("Hasil berdasarkan dataset, bukan pemeriksaan kondisi mobil secara langsung.")
+
+## Membuat halaman Evaluasi Model ##
 elif menu == "Evaluasi Model":
     st.title("Evaluasi Model")
 
@@ -78,7 +94,7 @@ elif menu == "Evaluasi Model":
     st.dataframe(comparison.round(4), hide_index=True)
 
     st.subheader("Diagram Perbandingan Algoritma")
-    st.bar_chart(comparison.set_index("Model"))
+    st.bar_chart(comparison.set_index("Model"), stack=False)
 
     st.subheader("Kesimpulan")
     st.write(
