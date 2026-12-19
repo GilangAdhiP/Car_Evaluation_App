@@ -1,0 +1,23 @@
+[
+    {
+        "Model":"Decision Tree",
+        "Accuracy":0.9913294798,
+        "Precision Macro":0.9654605263,
+        "Recall Macro":0.9742757243,
+        "F1 Macro":0.9684313725
+    },
+    {
+        "Model":"Random Forest",
+        "Accuracy":0.9682080925,
+        "Precision Macro":0.9102275264,
+        "Recall Macro":0.8923803469,
+        "F1 Macro":0.896910336
+    },
+    {
+        "Model":"KNN",
+        "Accuracy":0.9248554913,
+        "Precision Macro":0.9025614654,
+        "Recall Macro":0.7267959313,
+        "F1 Macro":0.7836181338
+    }
+]
