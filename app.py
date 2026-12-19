@@ -1,0 +1,97 @@
+##Konfigurasi aplikasi##
+import streamlit as st
+import pandas as pd
+import joblib
+import json
+
+st.set_page_config(
+    page_title="Car Evaluation System",
+    page_icon="🚗",
+    layout="wide"
+)
+
+model = joblib.load("car_evaluation_model.pkl")
+
+with open("model_info.json") as f:
+    info = json.load(f)
+
+comparison = pd.read_json("model_comparison.json")
+##Membuat navigasi sidebar##
+st.sidebar.title("Car Evaluation System")
+
+menu = st.sidebar.radio(
+    "Menu Navigasi",
+    ["Dashboard", "Prediksi Mobil", "Evaluasi Model"]
+)
+
+##Membuat halaman Dashboard##
+if menu == "Dashboard":
+    st.title("Car Evaluation System")
+
+    st.write(
+        "Sistem klasifikasi kelayakan mobil menggunakan "
+        "Decision Tree, Random Forest, dan KNN."
+    )
+
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Jumlah Dataset", "1.728")
+    c2.metric("Jumlah Fitur", 6)
+    c3.metric("Jumlah Kelas", 4)
+
+    st.subheader("Performa Model Terbaik")
+    st.write("Model:", info["model_name"])
+
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Accuracy", f"{info['accuracy']:.2%}")
+    c2.metric("Precision", f"{info['precision']:.2%}")
+    c3.metric("Recall", f"{info['recall']:.2%}")
+    c4.metric("F1 Macro", f"{info['f1_macro']:.2%}")
+    
+    ##Membuat halaman Prediksi Mobil##
+elif menu == "Prediksi Mobil":
+    st.title("Prediksi Kelayakan Mobil")
+
+    c1, c2 = st.columns(2)
+
+    buying = c1.selectbox("Harga Pembelian", ["low", "med", "high", "vhigh"])
+    maint = c2.selectbox("Biaya Perawatan", ["low", "med", "high", "vhigh"])
+    doors = c1.selectbox("Jumlah Pintu", ["2", "3", "4", "5more"])
+    persons = c2.selectbox("Kapasitas Penumpang", ["2", "4", "more"])
+    lug_boot = c1.selectbox("Ukuran Bagasi", ["small", "med", "big"])
+    safety = c2.selectbox("Tingkat Keamanan", ["low", "med", "high"])
+
+if st.button("Prediksi Kelayakan"):
+    data = pd.DataFrame(
+        [[buying, maint, doors, persons, lug_boot, safety]],
+        columns=info["features"]
+    )
+
+    prediction = model.predict(data)[0]
+    probability = model.predict_proba(data)[0].max()
+
+    labels = {
+        "unacc": "Unacceptable",
+        "acc": "Acceptable",
+        "good": "Good",
+        "vgood": "Very Good"
+    }
+
+    st.success(f"Hasil Prediksi: {labels[prediction]}")
+    st.metric("Probabilitas Prediksi", f"{probability:.2%}")
+    st.caption("Hasil berdasarkan dataset, bukan pemeriksaan kondisi mobil secara langsung.")
+
+##Membuat halaman Evaluasi Model##
+elif menu == "Evaluasi Model":
+    st.title("Evaluasi Model")
+
+    st.subheader("Tabel Perbandingan Algoritma")
+    st.dataframe(comparison.round(4), hide_index=True)
+
+    st.subheader("Diagram Perbandingan Algoritma")
+    st.bar_chart(comparison.set_index("Model"))
+
+    st.subheader("Kesimpulan")
+    st.write(
+        "Decision Tree merupakan model terbaik dengan "
+        "Accuracy 99,13% dan F1 Macro 96,84%."
+    )
