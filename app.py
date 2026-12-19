@@ -125,7 +125,30 @@ elif menu == "Evaluasi Model":
     st.altair_chart(chart, use_container_width=True)
 
     st.subheader("Kesimpulan")
+
     st.write(
-        "Decision Tree merupakan model terbaik dengan "
-        "Accuracy 99,13% dan F1 Macro 96,84%."
+        "Berdasarkan hasil penelitian menggunakan 1.728 data "
+        "dengan enam fitur dan empat kelas klasifikasi, "
+        "Decision Tree memperoleh performa terbaik dibandingkan "
+        "Random Forest dan K-Nearest Neighbors (KNN)."
+    )
+
+    st.write(
+        "Decision Tree menghasilkan Accuracy 99,13%, "
+        "Precision Macro 96,55%, Recall Macro 97,43%, "
+        "dan F1 Macro 96,84%. Oleh karena itu, Decision Tree "
+        "dipilih sebagai model utama dalam sistem klasifikasi "
+        "kelayakan mobil."
+    )
+
+    st.write(
+        "Model berhasil diimplementasikan dalam aplikasi berbasis "
+        "web menggunakan Streamlit untuk melakukan prediksi "
+        "kelayakan mobil berdasarkan enam kriteria."
+    )
+
+    st.info(
+        "Hasil prediksi terbatas pada karakteristik dataset "
+        "dan tidak menggantikan pemeriksaan kondisi kendaraan "
+        "secara langsung."
     )
