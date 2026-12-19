@@ -4,6 +4,7 @@ import streamlit as st
 import pandas as pd
 import joblib
 import json
+import altair as alt
 
 st.set_page_config(
     page_title="Car Evaluation System",
