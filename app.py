@@ -60,25 +60,15 @@ elif menu == "Prediksi Mobil":
     lug_boot = c1.selectbox("Ukuran Bagasi", ["small", "med", "big"])
     safety = c2.selectbox("Tingkat Keamanan", ["low", "med", "high"])
 
-if st.button("Prediksi Kelayakan"):
-    data = pd.DataFrame(
-        [[buying, maint, doors, persons, lug_boot, safety]],
-        columns=info["features"]
-    )
+elif menu == "Prediksi Mobil":
+    # Input data mobil
 
-    prediction = model.predict(data)[0]
-    probability = model.predict_proba(data)[0].max()
+    if st.button("Prediksi Kelayakan"):
+        # Proses prediksi
+        # Hasil prediksi
 
-    labels = {
-        "unacc": "Unacceptable",
-        "acc": "Acceptable",
-        "good": "Good",
-        "vgood": "Very Good"
-    }
-
-    st.success(f"Hasil Prediksi: {labels[prediction]}")
-    st.metric("Probabilitas Prediksi", f"{probability:.2%}")
-    st.caption("Hasil berdasarkan dataset, bukan pemeriksaan kondisi mobil secara langsung.")
+elif menu == "Evaluasi Model":
+    # Isi halaman evaluasi
 
 ##Membuat halaman Evaluasi Model##
 elif menu == "Evaluasi Model":
