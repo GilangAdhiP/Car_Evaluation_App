@@ -91,10 +91,37 @@ elif menu == "Evaluasi Model":
     st.title("Evaluasi Model")
 
     st.subheader("Tabel Perbandingan Algoritma")
-    st.dataframe(comparison.round(4), hide_index=True)
+
+    st.dataframe(
+        comparison.set_index("Model").style.format("{:.2%}"),
+        row_height=45
+    )
 
     st.subheader("Diagram Perbandingan Algoritma")
-    st.bar_chart(comparison.set_index("Model"), stack=False)
+
+    chart_data = comparison.melt(
+        id_vars="Model",
+        var_name="Metrik",
+        value_name="Nilai"
+    )
+
+    chart = alt.Chart(chart_data).mark_bar().encode(
+        x=alt.X(
+            "Model:N",
+            sort=["Decision Tree", "Random Forest", "KNN"],
+            axis=alt.Axis(labelAngle=0, title=None)
+        ),
+        y=alt.Y(
+            "Nilai:Q",
+            scale=alt.Scale(domain=[0, 1]),
+            axis=alt.Axis(format=".0%")
+        ),
+        xOffset="Metrik:N",
+        color="Metrik:N",
+        tooltip=["Model", "Metrik", alt.Tooltip("Nilai:Q", format=".2%")]
+    ).properties(height=450)
+
+    st.altair_chart(chart, use_container_width=True)
 
     st.subheader("Kesimpulan")
     st.write(
