@@ -55,12 +55,12 @@ elif menu == "Prediksi Mobil":
 
     c1, c2 = st.columns(2)
 
-    buying = c1.selectbox("Harga Pembelian", ["low", "med", "high", "vhigh"])
-    maint = c2.selectbox("Biaya Perawatan", ["low", "med", "high", "vhigh"])
-    doors = c1.selectbox("Jumlah Pintu", ["2", "3", "4", "5more"])
-    persons = c2.selectbox("Kapasitas Penumpang", ["2", "4", "more"])
-    lug_boot = c1.selectbox("Ukuran Bagasi", ["small", "med", "big"])
-    safety = c2.selectbox("Tingkat Keamanan", ["low", "med", "high"])
+    buying = c1.selectbox("Harga Pembelian", ["low", "med", "high", "vhigh"], format_func=lambda x: {"low": "Rendah", "med": "Sedang", "high": "Tinggi", "vhigh": "Sangat Tinggi"}[x])
+    maint = c2.selectbox("Biaya Perawatan", ["low", "med", "high", "vhigh"], format_func=lambda x: {"low": "Rendah", "med": "Sedang", "high": "Tinggi", "vhigh": "Sangat Tinggi"}[x])
+    doors = c1.selectbox("Jumlah Pintu", ["2", "3", "4", "5more"], format_func=lambda x: "5 atau lebih" if x == "5more" else x)
+    persons = c2.selectbox("Kapasitas Penumpang", ["2", "4", "more"], format_func=lambda x: "Lebih dari 4 orang" if x == "more" else x + " orang")
+    lug_boot = c1.selectbox("Ukuran Bagasi", ["small", "med", "big"], format_func=lambda x: {"small": "Kecil", "med": "Sedang", "big": "Besar"}[x])
+    safety = c2.selectbox("Tingkat Keamanan", ["low", "med", "high"], format_func=lambda x: {"low": "Rendah", "med": "Sedang", "high": "Tinggi"}[x])
 
     if st.button("Prediksi Kelayakan"):
         data = pd.DataFrame(
